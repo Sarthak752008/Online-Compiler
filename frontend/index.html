@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCraft - Professional Online Compiler</title>
+    <meta name="description" content="Write, compile, and run code in C++, Python, JavaScript, and Java. Professional online compiler with modern UI.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/xterm@5.3.0/css/xterm.css">
+    <script src="https://unpkg.com/xterm@5.3.0/lib/xterm.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="theme-icon light-icon"></i>
+        <i data-lucide="moon" class="theme-icon dark-icon"></i>
+    </button>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <i data-lucide="code" class="logo-icon"></i>
+                    <h1>CodeCraft</h1>
+                </div>
+                <p class="subtitle">Professional Online Compiler</p>
+            </div>
+            <div class="branding">
+                <span class="made-by">Made with ❤️ by Sarthak Sharma</span>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group primary-controls">
+                <div class="select-wrapper">
+                    <i data-lucide="code-2" class="control-icon"></i>
+                    <select id="language" aria-label="Select programming language">
+                        <option value="cpp">C++</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                    </select>
+                </div>
+                <button id="run" class="btn-primary" aria-label="Run code">
+                    <i data-lucide="play" class="btn-icon"></i>
+                    <span id="runText">Run Code</span>
+                    <div id="loadingSpinner" class="loading" style="display: none;"></div>
+                </button>
+            </div>
+
+            <div class="control-group secondary-controls">
+                <button id="format" class="btn-secondary" aria-label="Format code">
+                    <i data-lucide="align-left" class="btn-icon"></i>
+                    Format
+                </button>
+                <button id="save" class="btn-secondary" aria-label="Save code">
+                    <i data-lucide="download" class="btn-icon"></i>
+                    Save
+                </button>
+                <button id="load" class="btn-secondary" aria-label="Load code">
+                    <i data-lucide="upload" class="btn-icon"></i>
+                    Load
+                </button>
+                <button id="clear" class="btn-secondary" aria-label="Clear all">
+                    <i data-lucide="trash-2" class="btn-icon"></i>
+                    Clear
+                </button>
+            </div>
+        </div>
+
+        <!-- Editor Section -->
+        <section class="editor-section">
+            <div class="editor-header">
+                <div class="section-title">
+                    <i data-lucide="file-code" class="section-icon"></i>
+                    <h3>Code Editor</h3>
+                </div>
+                <div class="editor-actions">
+                    <div id="statusIndicator" class="status-indicator status-success">
+                        <i data-lucide="check-circle" class="status-icon"></i>
+                        <span>Ready</span>
+                    </div>
+                </div>
+            </div>
+            <div class="editor-wrapper">
+                <textarea id="editor" spellcheck="false" autocorrect="off" autocapitalize="off">#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello, CodeCraft!" << endl;
+    cout << "Welcome to professional online compiler!" << endl;
+    return 0;
+}</textarea>
+            </div>
+        </section>
+
+        <!-- Output Section -->
+        <section class="output-section">
+            <div class="output-panel">
+                <div class="panel-header">
+                    <i data-lucide="terminal" class="panel-icon"></i>
+                    <h3>Terminal</h3>
+                </div>
+                <div id="terminal"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" id="aboutLink" class="footer-link">
+                        <i data-lucide="info" class="footer-icon"></i>
+                        About
+                    </a>
+                    <a href="#" id="docsLink" class="footer-link">
+                        <i data-lucide="book" class="footer-icon"></i>
+                        Docs
+                    </a>
+                </div>
+                <div class="footer-branding">
+                    <span class="tech-stack">Built with Node.js & Express</span>
+                    <span class="copyright">© 2024 CodeCraft</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Initialize Lucide icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
